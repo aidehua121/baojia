@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html data-page-node-id="n4EMY38Z95hqMOjODrWWJr" lang="zh-CN">
+<head data-page-node-id="VwCSgEHG3nYfBGXngI2HUh">
+<meta data-page-node-id="xtovIT7gWvg6QdeLu18jXX" charset="utf-8">
+<meta data-page-node-id="e7bvgv0xjqgcHZ4k8FTqDC" content="width=device-width,initial-scale=1" name="viewport">
+<title data-page-node-id="ifrOtdHlxDIRbgcXvGufQq" data-pnid-children="grbNhTx1fcK6ZkhnNOjKcS">登录 · 自动报价系统</title>
+<link rel="icon" href="data:,">
+<!--pnid:Gz0pDgDsbdT4Kcg7ye6vr3--><!-- 数据库桥接层：登录页仅用其服务端鉴权 API，不覆盖 localStorage -->
+<script src="./db_client.js"></script>
+<style data-page-node-id="L4yuoLZyqXiBsKsOrJWvce" data-pnid-children="1e7g1fkemwAwCdpY1l5Iik">
+:root{
+  --bg:#e9edf3; --line:#dce2eb; --ink:#111720; --ink2:#48525f; --ink3:#8b95a4;
+  --brand:#1b4a7a; --brand2:#2a6da8; --accent:#d9752f; --err:#c0392b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;
+  background:var(--bg); color:var(--ink);
+  display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.wrap{
+  width:100%; max-width:960px; min-height:560px;
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 18px 60px rgba(15,37,64,.16); overflow:hidden;
+  display:grid; grid-template-columns:1.02fr 1fr;
+}
+/* 左侧品牌区 */
+.brand{
+  position:relative; color:#fff; padding:44px 40px;
+  background:linear-gradient(145deg,#0f2540 0%,#17406b 52%,#22557f 100%);
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.brand:after{
+  content:""; position:absolute; right:-70px; bottom:-90px;
+  width:320px; height:320px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.10); box-shadow:0 0 0 40px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025);
+}
+.mark{
+  width:42px;height:42px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#f0f4f9,#b9c8d9 55%,#8fa3b8);
+  box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(0,0,0,.25);
+}
+.mark svg{width:23px;height:23px}
+.bt{font-size:22px;font-weight:700;letter-spacing:.03em;margin-top:22px;line-height:1.35}
+.bs{font-size:11.5px;color:#9fb6cd;letter-spacing:.1em;margin-top:6px}
+.bd{font-size:13px;line-height:2;color:#c9d9e9;margin-top:26px;position:relative;z-index:1}
+.bd b{color:#fff;font-weight:600}
+.bfoot{font-size:11px;color:#8fabc4;position:relative;z-index:1}
+/* 右侧表单区 */
+.panel{padding:44px 46px;display:flex;flex-direction:column;justify-content:center}
+.h1{font-size:21px;font-weight:700;letter-spacing:.02em}
+.h2{font-size:12px;color:var(--ink3);margin-top:7px}
+.tabs{display:flex;gap:6px;background:#f2f5f9;border:1px solid var(--line);border-radius:9px;padding:4px;margin:26px 0 22px}
+.tabs button{
+  flex:1;border:0;background:transparent;color:var(--ink2);font-size:13px;
+  padding:9px 0;border-radius:6px;cursor:pointer;font-family:inherit;transition:.15s;
+}
+.tabs button.on{background:#fff;color:var(--brand);font-weight:700;box-shadow:0 1px 4px rgba(17,42,70,.12)}
+.f{margin-bottom:16px}
+.f label{display:block;font-size:12px;color:var(--ink2);margin-bottom:7px;font-weight:600}
+.inp{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:8px;
+  padding:0 12px;font-size:14px;font-family:inherit;color:var(--ink);
+  background:#fff;transition:.15s;outline:none;
+}
+.inp:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(42,109,168,.12)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.roles button{
+  border:1px solid var(--line);background:#fff;border-radius:8px;
+  padding:10px 6px;font-size:12.5px;color:var(--ink2);cursor:pointer;font-family:inherit;transition:.15s;
+}
+.roles button.on{border-color:var(--brand2);background:#eef5fb;color:var(--brand);font-weight:700}
+.err{
+  display:none;background:#fdf0ee;border:1px solid #f3c4bc;color:var(--err);
+  font-size:12px;padding:9px 11px;border-radius:7px;margin-bottom:14px;
+}
+.btn{
+  width:100%;height:44px;border:0;border-radius:8px;cursor:pointer;
+  background:linear-gradient(102deg,#1b4a7a,#2a6da8);color:#fff;
+  font-size:14px;font-weight:700;letter-spacing:.06em;font-family:inherit;
+  box-shadow:0 4px 14px rgba(27,74,122,.25);transition:.16s;margin-top:4px;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.tip{margin-top:22px;font-size:11px;line-height:1.9;color:var(--ink3);border-top:1px dashed var(--line);padding-top:14px}
+.tip b{color:var(--ink2)}
+.foot{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:11px;color:#9aa5b3}
+@media(max-width:760px){
+  .wrap{grid-template-columns:1fr;max-width:440px;min-height:0}
+  .brand{padding:28px 30px}
+  .bd,.bfoot{display:none}
+  .bt{font-size:18px;margin-top:14px}
+  .panel{padding:30px 28px}
+}
+</style>
+</head>
+<body data-page-node-id="EexkQrAcH3atfF17N5JCdC">
+<div data-page-node-id="z3InwJ9pRQgdtNcljDzjPF" class="wrap">
+  <section data-page-node-id="SuwmeGsTNsVTCOXLFUGaM8" class="brand">
+    <div data-page-node-id="nUQCvRt1TSRdNNUczZjxWF">
+      <div data-page-node-id="LQHYJZPbYtnmGSpVa2wJWv" class="mark">
+        <svg data-page-node-id="TccR6tR8DExVUcBXDghNeW" fill="none" stroke="#17406b" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+          <path data-page-node-id="376LrM0r2LNqd9yGRG3a9N" d="M3 7l9-4 9 4v10l-9 4-9-4V7z"/><path data-page-node-id="u8KAAjRPbMPsMof7ZFEhur" d="M3 7l9 4 9-4M12 11v10"/>
+        </svg>
+      </div>
+      <div data-page-node-id="ZDpfB7WqfHyPEb8eRHnOOQ" class="bt"><!--pnid:qxvPULRcvbsic7m9faR2U3-->自动报价系统</div>
+      <div data-page-node-id="mHXhBzyXYLxHOyhuJTG9vN" class="bs"><!--pnid:hgNzGLiZpTcbXP4DUJADeM-->ALUMINIUM EXTRUSION QUOTATION</div>
+      <div data-page-node-id="NLJ8kQy8O6VSAzhIaG5F5o" class="bd">
+        <b data-page-node-id="ukHfxnqMj5WkUkZYHgdV59"><!--pnid:gKYFNoQ8HTMOefB66KtlgS-->标准型号选料</b><!--pnid:uxy9OJkEkf9pXUe4IiCG83-->　·　价目总表统一口径<br data-page-node-id="uafB66fwz5ZJLAdVDbwfnq">
+        <b data-page-node-id="016Y7kXVGPmP1JT2cfU7sz"><!--pnid:Ip7j5JKFrgJGqq6E5kanOz-->多工序计价</b><!--pnid:6qdmFkNiNFuZRm6fHCLET2-->　·　切割 / 表面 / 深加工<br data-page-node-id="zqOyiqwtROm5svBAa6aUvD">
+        <b data-page-node-id="NYCQWHQkMMYPAYNIVRs130"><!--pnid:Ez5Bkc3af4Y0RBkVEMCHM0-->审核盖章</b><!--pnid:UbqHnkKHzTny9WYGiWY2Eb-->　·　业务员提交、审核员出章<br data-page-node-id="JlkEOrDKHIV15h8aPYRm9d">
+        <b data-page-node-id="qBWsRGgl2yi0vEtyUhxrzE"><!--pnid:YQKsebF9fKTCtC9qRycnKq-->云端存储</b><!--pnid:bXCmccrWLg5m81nz66a0Zm-->　·　数据实时同步云端
+      </div>
+    </div>
+    <div data-page-node-id="9w9rZJ8rrIXwhOs3sSQkBY" class="bfoot"><!--pnid:OZXs91Z2tZayTNzNqBsNhf-->传统制造业 · 报价流程数字化</div>
+  </section>
+
+  <section data-page-node-id="TlGzLYTS6TyO9rRdUFFFPR" class="panel">
+    <div data-page-node-id="rPRLOvrIWwtUDUwjYShfdS" class="h1"><!--pnid:UO02KVTuCWUA2VQFj8jIOc-->账号登录</div>
+    <div data-page-node-id="zNqXNfifJ64L6SyOZ3e8mZ" class="h2"><!--pnid:xLrzbSajQJOgqN4g2CqOtp-->使用系统账号登录，数据实时保存在云端</div>
+
+    <div data-page-node-id="dSF2EehK2eT8NlRzEZFHPN" class="err" id="notice" style="display:none; background:#eef5fb; border-color:#c9dcee; color:var(--brand)"></div>
+    <div data-page-node-id="ju9JsH6eSJVmQF2Lu5e6zS" class="err" id="err"></div>
+
+    <div data-page-node-id="7lfJ6aJw3XrI1fuGDWopbW" class="tabs" id="tabs">
+      <button data-page-node-id="Cm1TOffTYQ2VLg7Wz0bLIp" class="on" data-t="acc" type="button"><!--pnid:DKJTgqfP4oj8EmNjfkOsmF-->账号登录</button>
+      <button data-page-node-id="JFzKuKXwyy2CbJtDLngk4V" data-t="role" type="button"><!--pnid:OGlV0p5TP0VomLW4Jklmki-->通用密码</button>
+    </div>
+
+    <div data-page-node-id="ImA6RUWTgOocZrem0PSmVe" id="paneAcc">
+      <div data-page-node-id="tameQzTdMdMwlZ6U3AzMLl" class="f">
+        <label data-page-node-id="SqYG2u3ibjOZ2jQ7Sy4Cn2" for="user"><!--pnid:OLxRrJzbgrzccg50lTdvTx-->登录账号</label>
+        <input data-page-node-id="A0bMxUEEeBznoK3nlWo5SF" autocomplete="username" class="inp" id="user" placeholder="如 sales / audit / admin / super">
+      </div>
+      <div data-page-node-id="FAEPSbcvwLoNgQ5xuaB6XC" class="f">
+        <label data-page-node-id="KawQudjOEguDKl5GcmFYsU" for="pwd"><!--pnid:YgAczqnGj46y3Uxw6rU3OW-->密码</label>
+        <input data-page-node-id="cxucQxAduwB006bdPnhIxc" autocomplete="current-password" class="inp" id="pwd" placeholder="请输入密码" type="password">
+      </div>
+    </div>
+
+    <div data-page-node-id="X28IgHPf7HMjiVVSTHsn74" id="paneRole" style="display:none">
+      <div data-page-node-id="KwHZxib6Npr0IDPNSe0zOj" class="f">
+        <label data-page-node-id="5voE7yzDIBzEmwzh3GIdyg"><!--pnid:3pAWzdFQBtPH0MyTzQJwkn-->选择身份</label>
+        <div data-page-node-id="7lj0zjp8icCkhqjfsGedSr" class="roles" id="roles">
+          <button data-page-node-id="RhMxyAk6Ec4ViM6MVWyLHs" class="on" data-r="sales" type="button"><!--pnid:kc6xZao5dYQPOUdERt3mJx-->业务员</button>
+          <button data-page-node-id="urGOCtgYS4Kr4AMKH3mnpb" data-r="reviewer" type="button"><!--pnid:niXth4c87UA4oqpCQdcBKB-->审核员</button>
+          <button data-page-node-id="MpTSKVGPNtf0oKCGPT7NJl" data-r="admin" type="button"><!--pnid:6ZsUKok0gxoJ2mOa2HhIsX-->管理员</button>
+          <button data-page-node-id="itKpP4uNuuSOI964NtbGbo" data-r="super" type="button"><!--pnid:aQprwnwX6puNF8isnz1JW1-->超级管理员</button>
+        </div>
+      </div>
+      <div data-page-node-id="VWncxCC47hPcRbPaRMp78q" class="f">
+        <label data-page-node-id="GHxhs3ia3BldN8zkBFAvSV" for="rpwd"><!--pnid:Ybc9xApSHkAysbJlqt2E2J-->通用密码</label>
+        <input data-page-node-id="bnn3rhXm8em3FwzqvW0Wp1" autocomplete="current-password" class="inp" id="rpwd" placeholder="请输入该身份的通用密码" type="password">
+      </div>
+    </div>
+
+    <button data-page-node-id="c72C1BOqbNvX96OvMeVoQx" class="btn" id="btnLogin" type="button"><!--pnid:gSeXp5C98uwHdVUajzt7tw-->登 录</button>
+
+    <div data-page-node-id="YACKL5KbmRxpsC2eOmLXeP" class="tip"><!--pnid:UPaU0BM2hGJqtRDwCDQGtN-->
+      内部系统，请使用分配的账号登录；账号与密码请联系超级管理员。
+    </div>
+  </section>
+</div>
+<div data-page-node-id="4xlFF5pZSwdQMQZfY9uyAy" class="foot"><!--pnid:oVjFZ6RCI8jkWrvbNqfDnD-->自动报价系统 · 云端版 · 数据实时保存在云端数据库</div>
+
+<script data-page-node-id="3bamVkA1Jsxc6k1PnuRhdz" data-pnid-children="BZguUiWRt3rkhz2J4kZCsO">
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var tab = 'acc', role = 'sales';
+  function showMsg(msg, isErr){
+    var e = $('#' + (isErr ? 'err' : 'notice'));
+    e.textContent = msg; e.style.display = 'block';
+    var other = $('#' + (isErr ? 'notice' : 'err')); other.style.display = 'none';
+  }
+  function clearErr(){ $('#err').style.display='none'; $('#notice').style.display='none'; }
+
+  try {
+    var m = sessionStorage.getItem('alu_login_msg');
+    if (m) { showMsg(m, false); sessionStorage.removeItem('alu_login_msg'); }
+  } catch(e){}
+
+  /* 已登录则直接跳主程序 */
+  if (window.AluDB && typeof AluDB.onReady === 'function') {
+    AluDB.onReady(function(ok){
+      if (ok) location.replace('index.html' + (window.AluCloud&&AluCloud.shareSuffix?AluCloud.shareSuffix():''));
+    });
+  }
+
+  /* tab 切换 */
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){
+    b.addEventListener('click', function(){
+      tab = b.getAttribute('data-t');
+      Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(x){ x.classList.toggle('on', x===b); });
+      $('#paneAcc').style.display = tab==='acc' ? '' : 'none';
+      $('#paneRole').style.display = tab==='role' ? '' : 'none';
+      clearErr();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#roles button'), function(b){
+    b.addEventListener('click', function(){
+      role = b.getAttribute('data-r');
+      Array.prototype.forEach.call(document.querySelectorAll('#roles button'), function(x){ x.classList.toggle('on', x===b); });
+    });
+  });
+
+  function done(r){
+    if (r && r.ok) {
+      location.replace('index.html' + (window.AluCloud&&AluCloud.shareSuffix?AluCloud.shareSuffix():''));
+    } else {
+      showMsg((r && r.error) || '登录失败，请重试', true);
+      $('#btnLogin').disabled = false; $('#btnLogin').textContent = '登 录';
+    }
+  }
+  function doLogin(){
+    clearErr();
+    var btn = $('#btnLogin');
+    btn.disabled = true; btn.textContent = '登录中…';
+    var p;
+    if (tab === 'acc') {
+      var u = ($('#user').value||'').trim(), pw = $('#pwd').value||'';
+      if (!u) { showMsg('请输入登录账号', true); $('#user').focus(); btn.disabled=false; btn.textContent='登 录'; return; }
+      if (!pw) { showMsg('请输入密码', true); $('#pwd').focus(); btn.disabled=false; btn.textContent='登 录'; return; }
+      p = AluDB.login(u, pw);
+    } else {
+      var gp = $('#rpwd').value||'';
+      if (!gp) { showMsg('请输入通用密码', true); $('#rpwd').focus(); btn.disabled=false; btn.textContent='登 录'; return; }
+      p = AluDB.loginRole(role, gp);
+    }
+    Promise.resolve(p).then(done).catch(function(){
+      showMsg('无法连接数据库服务，请稍后重试', true);
+      btn.disabled=false; btn.textContent='登 录';
+    });
+  }
+  $('#btnLogin').addEventListener('click', doLogin);
+  ['#user','#pwd','#rpwd'].forEach(function(sel){
+    var el=$(sel); if(el) el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); doLogin(); } });
+  });
+})();
+</script>
+</body>
+</html>
